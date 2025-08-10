@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guías Corporativas | ADJurs Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2a4365;
+            --accent: #ecc94b;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --bg: #f7fafc;
+            --white: #ffffff;
+            --header-height: 90px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+            padding-top: var(--header-height);
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Header Premium */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            padding: 0 3rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .logo-container:hover {
+            transform: scale(1.03);
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            position: relative;
+            padding: 0 1rem;
+            color: var(--text);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            height: var(--header-height);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px 4px 0 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            width: 80%;
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link:hover i {
+            transform: translateY(-2px);
+        }
+        
+        /* Menú móvil */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Hero */
+        .guides-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+        
+        .guides-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+        .guides-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Guide Categories */
+        .guide-categories {
+            display: flex;
+            justify-content: center;
+            margin: 2rem auto;
+            max-width: 800px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .guide-category {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .guide-category.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        /* Guides Container */
+        .guides-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        /* Guide Section */
+        .guide-section {
+            margin-bottom: 4rem;
+        }
+        
+        .guide-section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .guide-section-title i {
+            margin-right: 15px;
+            color: var(--accent);
+        }
+        
+        .guide-articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* Guide Article */
+        .guide-article {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .guide-article:hover {
+            transform: translateY(-5px);
+        }
+        
+        .guide-article-content {
+            padding: 2rem;
+        }
+        
+        .guide-article-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .guide-article-body {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        .guide-article-body p {
+            margin-bottom: 1rem;
+        }
+        
+        .guide-article-body h3 {
+            margin: 1.5rem 0 1rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .guide-article-body ul {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .guide-article-body li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            color: var(--white);
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-description {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header {
+                padding: 0 2rem;
+            }
+            
+            .guide-articles {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                height: calc(100vh - var(--header-height));
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 2rem;
+                transform: translateX(-100%);
+                transition: transform 0.5s ease;
+                z-index: 999;
+            }
+            
+            .nav.open {
+                transform: translateX(0);
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .nav-link {
+                height: auto;
+                padding: 1.5rem 0;
+                font-size: 1.2rem;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+            
+            .nav-link::before {
+                display: none;
+            }
+            
+            .guides-hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+            
+            .guides-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .guide-categories {
+                flex-wrap: wrap;
+            }
+            
+            .guide-category {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .guide-articles {
+                grid-template-columns: 1fr;
+                padding: 0 1.5rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Premium con Logo y Nombre -->
+    <header class="header" id="mainHeader">
+        <div class="header-container">
+            <a href="index.html" class="logo-container">
+                <img src="https://i.ibb.co/Wv53tBd6/ADJgroup4.jpg" alt="ADJurs Group Logo" class="logo-img">
+                <div class="logo-text">ADJurs <span>Group</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav" id="mainNav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+                <a href="guias.html" class="nav-link active">
+                    <i class="fas fa-book"></i> Guías
+                </a>
+                <a href="adjurs-technologi.html" class="nav-link">
+                    <i class="fas fa-microchip"></i> Technologi
+                </a>
+                <a href="adjurs-empire.html" class="nav-link">
+                    <i class="fas fa-tshirt"></i> Empire
+                </a>
+                <a href="media-adj.html" class="nav-link">
+                    <i class="fas fa-ad"></i> Media ADJ
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="guides-hero">
+        <h1>Guías Especializadas ADJurs Group</h1>
+        <p>Conocimiento práctico sobre tecnología, moda y marketing digital</p>
+    </section>
+
+    <!-- Guide Categories -->
+    <div class="guide-categories">
+        <div class="guide-category active" onclick="filterGuides('all')">Todas</div>
+        <div class="guide-category" onclick="filterGuides('technology')">Tecnología</div>
+        <div class="guide-category" onclick="filterGuides('fashion')">Moda</div>
+        <div class="guide-category" onclick="filterGuides('marketing')">Marketing</div>
+    </div>
+
+    <!-- Guides Container -->
+    <main class="guides-container">
+        <!-- Tecnología Section -->
+        <section class="guide-section" data-category="technology">
+            <h2 class="guide-section-title"><i class="fas fa-microchip"></i> Guías de Tecnología</h2>
+            
+            <div class="guide-articles">
+                <!-- Guide 1 -->
+                <article class="guide-article">
+                    <div class="guide-article-content">
+                        <h3 class="guide-article-title">Guía de Gamificación Educativa</h3>
+                        <div class="guide-article-body">
+                            <p>Descubre cómo implementar la gamificación en procesos educativos para mejorar el aprendizaje y la retención de conocimientos.</p>
+                            
+                            <h3>Principios básicos</h3>
+                            <ul>
+                                <li>Mecánicas de juego aplicadas a la educación</li>
+                                <li>Diseño de niveles progresivos</li>
+                                <li>Sistemas de recompensa efectivos</li>
+                                <li>Feedback inmediato para los estudiantes</li>
+                            </ul>
+                            
+                            <h3>Casos de éxito</h3>
+                            <p>Nuestro producto AeroType ha demostrado una mejora del 98% en el desempeño de los estudiantes mediante técnicas de gamificación.</p>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Guide 2 -->
+                <article class="guide-article">
+                    <div class="guide-article-content">
+                        <h3 class="guide-article-title">Desarrollo de Software Educativo</h3>
+                        <div class="guide-article-body">
+                            <p>Metodología ADJurs Technologi para crear software educativo efectivo y atractivo para diferentes grupos de edad.</p>
+                            
+                            <h3>Características clave</h3>
+                            <ul>
+                                <li>Interfaces intuitivas y accesibles</li>
+                                <li>Contenido adaptable a diferentes ritmos de aprendizaje</li>
+                                <li>Integración de IA para personalización</li>
+                                <li>Sistemas de evaluación automática</li>
+                            </ul>
+                            
+                            <h3>Recomendaciones</h3>
+                            <p>Prioriza siempre la experiencia del usuario sobre características complejas. La simplicidad bien diseñada es clave en software educativo.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        
+        <!-- Moda Section -->
+        <section class="guide-section" data-category="fashion">
+            <h2 class="guide-section-title"><i class="fas fa-tshirt"></i> Guías de Moda</h2>
+            
+            <div class="guide-articles">
+                <!-- Guide 3 -->
+                <article class="guide-article">
+                    <div class="guide-article-content">
+                        <h3 class="guide-article-title">Guía de Colecciones ADJurs Empire</h3>
+                        <div class="guide-article-body">
+                            <p>Conoce las diferentes líneas de productos que ofrece ADJurs Empire y cómo combinarlas para diferentes ocasiones.</p>
+                            
+                            <h3>Líneas disponibles</h3>
+                            <ul>
+                                <li><strong>Línea Oro:</strong> Prendas para uso exterior con diseños contemporáneos</li>
+                                <li><strong>Línea Plata:</strong> Complementos elegantes que realzan cualquier atuendo</li>
+                                <li><strong>Línea Diamante:</strong> Alta gama con diseños exclusivos</li>
+                                <li><strong>Línea Esencia:</strong> Estilo relajado para vacaciones y tiempo libre</li>
+                            </ul>
+                            
+                            <h3>Consejos de estilo</h3>
+                            <p>Combina piezas de diferentes líneas para crear looks únicos que reflejen tu personalidad.</p>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Guide 4 -->
+                <article class="guide-article">
+                    <div class="guide-article-content">
+                        <h3 class="guide-article-title">Cuidado de Prendas Premium</h3>
+                        <div class="guide-article-body">
+                            <p>Aprende a mantener tus prendas ADJurs Empire en perfecto estado para prolongar su vida útil.</p>
+                            
+                            <h3>Recomendaciones generales</h3>
+                            <ul>
+                                <li>Lavado a mano para prendas delicadas</li>
+                                <li>Secado natural lejos de luz solar directa</li>
+                                <li>Almacenamiento adecuado según temporada</li>
+                                <li>Limpieza profesional para prendas especiales</li>
+                            </ul>
+                            
+                            <h3>Materiales especiales</h3>
+                            <p>Cada material requiere cuidados específicos. Consulta siempre las etiquetas de cuidado en tus prendas ADJurs Empire.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        
+        <!-- Marketing Section -->
+        <section class="guide-section" data-category="marketing">
+            <h2 class="guide-section-title"><i class="fas fa-ad"></i> Guías de Marketing Digital</h2>
+            
+            <div class="guide-articles">
+                <!-- Guide 5 -->
+                <article class="guide-article">
+                    <div class="guide-article-content">
+                        <h3 class="guide-article-title">Estrategias de Redes Sociales</h3>
+                        <div class="guide-article-body">
+                            <p>Metodología probada por Media ADJ para desarrollar presencia efectiva en redes sociales.</p>
+                            
+                            <h3>Pasos clave</h3>
+                            <ol>
+                                <li>Análisis de audiencia y competencia</li>
+                                <li>Desarrollo de identidad visual coherente</li>
+                                <li>Calendario de contenido estratégico</li>
+                                <li>Interacción constante con la comunidad</li>
+                                <li>Medición y ajuste de estrategia</li>
+                            </ol>
+                            
+                            <h3>Plataformas recomendadas</h3>
+                            <p>Selecciona las plataformas donde está tu audiencia objetivo. No es necesario estar en todas.</p>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Guide 6 -->
+                <article class="guide-article">
+                    <div class="guide-article-content">
+                        <h3 class="guide-article-title">Optimización de Contenido</h3>
+                        <div class="guide-article-body">
+                            <p>Cómo crear contenido que genere engagement y conversiones según los estándares Media ADJ.</p>
+                            
+                            <h3>Elementos de contenido efectivo</h3>
+                            <ul>
+                                <li>Títulos atractivos y claros</li>
+                                <li>Visuales de alta calidad</li>
+                                <li>Llamados a acción estratégicos</li>
+                                <li>Optimización para cada plataforma</li>
+                            </ul>
+                            
+                            <h3>Fórmula probada</h3>
+                            <p>40% educativo + 30% entretenido + 20% inspiracional + 10% promocional = Contenido equilibrado que funciona.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">ADJurs <span>Group</span></div>
+        <p class="footer-description">Innovación en tecnología, moda y marketing digital</p>
+        
+        <p class="copyright">&copy; <span id="current-year"></span> ADJurs Group. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('open');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('open') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+            
+            // Bloquear scroll cuando el menú está abierto
+            document.body.style.overflow = mainNav.classList.contains('open') ? 'hidden' : '';
+        });
+        
+        // Cerrar menú al hacer clic en un enlace (en móviles)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if(window.innerWidth <= 768) {
+                    mainNav.classList.remove('open');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+        
+        // Año actual
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Filtrado de guías
+        function filterGuides(category) {
+            const tabs = document.querySelectorAll('.guide-category');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const sections = document.querySelectorAll('.guide-section');
+            sections.forEach(section => {
+                if(category === 'all' || section.dataset.category === category) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
